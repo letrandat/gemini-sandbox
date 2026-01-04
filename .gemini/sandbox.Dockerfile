@@ -41,9 +41,9 @@ ENV LC_ALL=en_US.UTF-8
 # 2. Neovim (Latest Stable)
 # Ubuntu repos often lag. We use the official appimage or tarball.
 # Using tarball for reliable installation to /usr/local
-RUN curl -Lo nvim-linux64.tar.gz https://github.com/neovim/neovim/releases/download/stable/nvim-linux64.tar.gz && \
-    tar -xzf nvim-linux64.tar.gz -C /usr/local --strip-components=1 && \
-    rm nvim-linux64.tar.gz
+RUN curl -Lo nvim-linux-x86_64.tar.gz https://github.com/neovim/neovim/releases/download/stable/nvim-linux-x86_64.tar.gz && \
+    tar -xzf nvim-linux-x86_64.tar.gz -C /usr/local --strip-components=1 && \
+    rm nvim-linux-x86_64.tar.gz
 
 # 3. Lazygit
 RUN LAZYGIT_VERSION=$(curl -s "https://api.github.com/repos/jesseduffield/lazygit/releases/latest" | grep -Po '"tag_name": "v\K[^"`]*') && \
@@ -59,11 +59,11 @@ RUN LAZYGIT_VERSION=$(curl -s "https://api.github.com/repos/jesseduffield/lazygi
 RUN curl -fsSL https://deb.nodesource.com/setup_lts.x | bash - && \
     apt-get install -y nodejs && \
     npm install -g \
-        neovim \
-        typescript \
-        typescript-language-server \
-        vscode-langservers-extracted \
-        prettier
+    neovim \
+    typescript \
+    typescript-language-server \
+    vscode-langservers-extracted \
+    prettier
 
 # --- Python ---
 # Install tooling. We use pip with break-system-packages because this is a container.

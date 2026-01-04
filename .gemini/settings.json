@@ -1,0 +1,10 @@
+{
+  "autoApprovedTools": [
+    "run_shell_command(ls)",
+    "run_shell_command(whoami)",
+    "run_shell_command(pwd)"
+  ],
+  "tools": {
+    "sandbox": "docker"
+  }
+}
